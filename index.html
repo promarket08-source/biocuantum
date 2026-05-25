@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio Cuantum — El Despertar Comienza Aquí</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0A0C16;
+            --surface: #12141F;
+            --surface2: #1A1C2E;
+            --lime: #D4FF00;
+            --teal: #4FCEE4;
+            --violet: #8B5CF6;
+            --amber: #F59E0B;
+            --cream: #F5F0EB;
+            --gray: #6B7280;
+            --border: rgba(245, 240, 235, 0.06);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--cream);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Background particles */
+        #particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(79, 206, 228, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 100%, rgba(212, 255, 0, 0.04) 0%, transparent 40%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(139, 92, 246, 0.15);
+            border: 1px solid rgba(139, 92, 246, 0.25);
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--violet);
+            margin-bottom: 32px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 900;
+            letter-spacing: -4px;
+            line-height: 0.95;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s ease 0.1s both;
+        }
+
+        .hero h1 span.lime { color: var(--lime); }
+        .hero h1 span.violet { color: var(--violet); }
+        .hero h1 span.amber { color: var(--amber); }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: rgba(245, 240, 235, 0.6);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--lime);
+            color: #0A0C16;
+        }
+        .btn-primary:hover {
+            background: #e5ff33;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212, 255, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--cream);
+            border: 1px solid rgba(245, 240, 235, 0.2);
+        }
+        .btn-secondary:hover {
+            border-color: var(--cream);
+            background: rgba(245, 240, 235, 0.05);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: rgba(245, 240, 235, 0.3);
+            font-size: 24px;
+        }
+
+        /* EINAR SECTION */
+        .einar {
+            padding: 100px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .einar-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .einar-avatar {
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 1;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--surface2), var(--surface));
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 120px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .einar-avatar::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: conic-gradient(transparent, rgba(139, 92, 246, 0.1), transparent, rgba(79, 206, 228, 0.1), transparent);
+            animation: spin 10s linear infinite;
+        }
+
+        .einar-avatar span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .einar-info h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .einar-info .subtitle {
+            color: var(--violet);
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .einar-info p {
+            color: rgba(245, 240, 235, 0.7);
+            margin-bottom: 16px;
+            font-size: 15px;
+        }
+
+        .einar-stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 32px;
+        }
+
+        .einar-stat h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--lime);
+        }
+
+        .einar-stat p {
+            font-size: 12px;
+            color: rgba(245, 240, 235, 0.4);
+            margin: 0;
+        }
+
+        /* PILLARS */
+        .pillars {
+            padding: 100px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-tag {
+            color: var(--amber);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+        }
+
+        .section-desc {
+            color: rgba(245, 240, 235, 0.5);
+            max-width: 600px;
+            margin-bottom: 60px;
+            font-size: 15px;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .pillar-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+
+        .pillar-card:hover {
+            border-color: rgba(139, 92, 246, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .pillar-icon {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .pillar-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .pillar-card p {
+            font-size: 14px;
+            color: rgba(245, 240, 235, 0.5);
+            line-height: 1.7;
+        }
+
+        /* PROTOCOLO TOLTEKA */
+        .tolteka {
+            padding: 100px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .tolteka-card {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(139, 92, 246, 0.08));
+            border: 1px solid rgba(245, 158, 11, 0.15);
+            border-radius: 24px;
+            padding: 60px 40px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .tolteka-card h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .tolteka-card .date {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--amber);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .tolteka-card p {
+            color: rgba(245, 240, 235, 0.6);
+            font-size: 15px;
+            margin-bottom: 32px;
+        }
+
+        .tolteka-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            text-align: left;
+            margin-bottom: 32px;
+        }
+
+        .tolteka-feat {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: rgba(245, 240, 235, 0.7);
+        }
+
+        /* REELS PREVIEW */
+        .reels {
+            padding: 100px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .reels-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+        }
+
+        .reel-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .reel-item:hover {
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        .reel-num {
+            display: inline-block;
+            background: var(--violet);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 28px;
+            margin-bottom: 12px;
+        }
+
+        .reel-item h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .reel-item p {
+            font-size: 12px;
+            color: rgba(245, 240, 235, 0.4);
+        }
+
+        /* CAPTURE */
+        .capture {
+            padding: 100px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .capture-form {
+            display: flex;
+            gap: 12px;
+            max-width: 480px;
+            margin: 32px auto 0;
+        }
+
+        .capture-form input {
+            flex: 1;
+            padding: 16px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--cream);
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .capture-form input:focus {
+            border-color: var(--violet);
+        }
+
+        .capture-form input::placeholder {
+            color: var(--gray);
+        }
+
+        .capture-form button {
+            padding: 16px 28px;
+            background: var(--lime);
+            color: #0A0C16;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .capture-form button:hover {
+            background: #e5ff33;
+        }
+
+        .capture-note {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 12px;
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer .social {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        footer .social a {
+            color: rgba(245, 240, 235, 0.4);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        footer .social a:hover {
+            color: var(--lime);
+        }
+
+        footer p {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .einar-grid { grid-template-columns: 1fr; gap: 40px; }
+            .einar-avatar { max-width: 250px; }
+            .capture-form { flex-direction: column; }
+            .hero h1 { letter-spacing: -2px; }
+            .tolteka-card { padding: 40px 24px; }
+        }
+
+        /* GLOW LINE DECORATION */
+        .glow-line {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--lime), var(--teal));
+            margin: 0 auto 8px;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div id="particles"></div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-badge">⚔️ Conoce a Einar</div>
+        <h1>
+            <span class="lime">BIO</span><span class="violet">CUANTUM</span>
+        </h1>
+        <p>
+            Un guerrero solitario. Un viajero interdimensional. Una verdad que te hará libre.<br>
+            Desparasitación · Arcontes · Domo · Agua Plasmática · Protocolo Tolteka
+        </p>
+        <div class="hero-btns">
+            <a href="#reels" class="btn btn-primary">🎬 Ver Reels</a>
+            <a href="#tolteka" class="btn btn-secondary">🔥 Protocolo Tolteka</a>
+            <a href="https://instagram.com/biocuantum" target="_blank" class="btn btn-secondary">📸 Instagram</a>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <!-- EINAR -->
+    <section class="einar" id="einar">
+        <div class="container">
+            <div class="einar-grid">
+                <div class="einar-avatar">
+                    <span>⚔️</span>
+                </div>
+                <div class="einar-info">
+                    <div class="subtitle">⚔️ El Guerrero Místico</div>
+                    <h2>Einar</h2>
+                    <p>
+                        <em>"Soy Einar. Fui un guerrero atrapado en la Matrix. Me desparasité,
+                        desperté y vencí al Demiurgo. Ahora viajo dimensiones para traerte la verdad."</em>
+                    </p>
+                    <p>
+                        Einar no es un gurú. Es un guerrero que estuvo donde tú estás: atrapado,
+                        confundido, parasitado. Un día entendió que los parásitos no solo habitan
+                        intestinos — habitan mentes, energías, creencias. Se desparasitó. Despertó.
+                        Vio el Domo, las luminarias, a Yaldabaoth con todas sus máscaras.
+                    </p>
+                    <p>
+                        Lo desafió. Y ganó. Ahora viaja entre dimensiones y líneas de tiempo
+                        para verificar la verdad y traerla a quienes estén listos.
+                    </p>
+                    <div class="einar-stats">
+                        <div class="einar-stat">
+                            <h3>∞</h3>
+                            <p>Dimensiones recorridas</p>
+                        </div>
+                        <div class="einar-stat">
+                            <h3>🗡️</h3>
+                            <p>Demiurgos vencidos</p>
+                        </div>
+                        <div class="einar-stat">
+                            <h3>🔥</h3>
+                            <p>Almas despiertas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PILLARS -->
+    <section class="pillars" id="pilares">
+        <div class="container">
+            <div class="section-tag">🌿 El camino</div>
+            <h2 class="section-title">Los 5 Pilares de <span class="lime">Bio</span><span class="violet">Cuantum</span></h2>
+            <p class="section-desc">
+                El conocimiento que Einar trajo de sus viajes interdimensionales,
+                organizado para tu despertar.
+            </p>
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <div class="pillar-icon">🧬</div>
+                    <h3>Salud Natural</h3>
+                    <p>Desparasitación, ayuno intermitente, crudiveganismo, calistenia, herbolaria, zumos vivos y agua plasmática.</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-icon">🌌</div>
+                    <h3>Cosmología del Domo</h3>
+                    <p>Sitlali, las luminarias, el Zodiaco como Zoo-Di Ark, el sistema Soul-Sol, las capas del campo astral.</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-icon">👁️</div>
+                    <h3>La Matrix Oculta</h3>
+                    <p>Yaldabaoth, Yavé-Jehová, Arcontes, Máscara Nórdica, historia manipulada por la Orden Jesuita y masones.</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-icon">🛡️</div>
+                    <h3>Protección Energética</h3>
+                    <p>Alcohol y espíritus, limpieza áurica, sahumerio, visualización, escudos psíquicos contra entidades.</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-icon">🔥</div>
+                    <h3>Protocolo Tolteka</h3>
+                    <p>Técnicas naturistas para renacer de las cenizas en esencia pura. El camino del guerrero hacia su mejor versión.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REELS -->
+    <section class="reels" id="reels">
+        <div class="container">
+            <div class="section-tag">🎬 Contenido</div>
+            <h2 class="section-title">Los 10 Reels de Einar</h2>
+            <p class="section-desc">Un viaje de 10 pasos desde la parasitación hasta el despertar total.</p>
+            <div class="reels-list">
+                <div class="reel-item">
+                    <div class="reel-num">1</div>
+                    <h4>¿Quién soy?</h4>
+                    <p>Einar se presenta</p>
+                </div>
+                <div class="reel-item">
+                    <div class="reel-num">2</div>
+                    <h4>La Parasitación</h4>
+                    <p>El problema oculto</p>
+                </div>
+                <div class="reel-item">
+                    <div class="reel-num">3</div>
+                    <h4>El Tiempo es Jaula</h4>
+                    <p>Saturno/Yaldabaoth</p>
+                </div>
+                <div class="reel-item">
+                    <div class="reel-num">4</div>
+                    <h4>El Domo</h4>
+                    <p>Luminarias y control</p>
+                </div>
+                <div class="reel-item">
+                    <div class="reel-num">5</div>
+                    <h4>Máscara Nórdica</h4>
+                    <p>Pleyadianos reptilianos</p>
+                </div>
+                <div class="reel-item">
+                    <div class="reel-num">6</div>
+                    <h4>Historia Falsa</h4>
+                    <p>Jesuitas y masones</p>
+                </div>
+                <div class="reel-item">
+                    <div class="reel-num">7</div>
+                    <h4>Alcohol y Espíritus</h4>
+                    <p>Protección psíquica</p>
+                </div>
+                <div class="reel-item">
+                    <div class="reel-num">8</div>
+                    <h4>Agua Plasmática</h4>
+                    <p>Alimentación viva</p>
+                </div>
+                <div class="reel-item">
+                    <div class="reel-num">9</div>
+                    <h4>El Guerrero</h4>
+                    <p>Protocolo Tolteka</p>
+                </div>
+                <div class="reel-item">
+                    <div class="reel-num">10</div>
+                    <h4>El Llamado</h4>
+                    <p>El despertar comienza</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOLTEKA -->
+    <section class="tolteka" id="tolteka">
+        <div class="container">
+            <div class="tolteka-card">
+                <div class="section-tag">🔥 El Rito</div>
+                <h2>Protocolo <span class="amber">Tolteka</span></h2>
+                <div class="date">📅 Marzo 2025 — Retiro Presencial</div>
+                <p>
+                    Técnicas naturistas para renacer de las cenizas en esencia pura.
+                    Un retiro guiado por Einar para quienes están listos para la transformación total.
+                </p>
+                <div class="tolteka-features">
+                    <div class="tolteka-feat">🧪 Ayuno supervisado</div>
+                    <div class="tolteka-feat">💧 Agua plasmática</div>
+                    <div class="tolteka-feat">🧬 Desparasitación</div>
+                    <div class="tolteka-feat">🌿 Tierra y naturaleza</div>
+                    <div class="tolteka-feat">🛡️ Protección psíquica</div>
+                    <div class="tolteka-feat">🔥 Renacimiento</div>
+                </div>
+                <a href="#" class="btn btn-primary" onclick="alert('Próximamente más información del Protocolo Tolteka. Síguenos en Instagram @biocuantum')">Quiero saber más →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPTURE -->
+    <section class="capture" id="contacto">
+        <div class="container">
+            <div class="section-tag">📲 No te pierdas el despertar</div>
+            <h2 class="section-title">Únete a <span class="lime">Bio</span><span class="violet">Cuantum</span></h2>
+            <p class="section-desc" style="margin: 0 auto 16px;">
+            Recibe los reels, el manifiesto y las primicias del Protocolo Tolteka directo en tu correo.
+            </p>
+            <form class="capture-form" onsubmit="event.preventDefault(); alert('¡Gracias! Te avisaremos cuando lancemos. Síguenos en IG @biocuantum mientras tanto ⚔️')">
+                <input type="email" placeholder="tu@email.com" required>
+                <button type="submit">Despertar →</button>
+            </form>
+            <p class="capture-note">Sin spam. Solo verdad. Einar lo verificó.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="social">
+                <a href="https://instagram.com/biocuantum" target="_blank">📸 Instagram</a>
+                <a href="#">📱 App (próximamente)</a>
+                <a href="#">📧 hola@biocuantum.cl</a>
+            </div>
+            <p>⚔️ Bio Cuantum · Einar · El despertar comienza aquí · 2025</p>
+        </div>
+    </footer>
+</body>
+</html>
